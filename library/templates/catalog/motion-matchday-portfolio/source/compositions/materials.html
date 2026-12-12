@@ -1,0 +1,20 @@
+<template>
+  <div class="scene blue scene-materials" data-composition-id="materials" data-width="1280" data-height="720">
+    <p class="kicker">Visual system</p>
+    <div class="sample-title">COLOUR<br>IN PLAY.</div>
+    <div class="samples" aria-hidden="true"><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i></div>
+    </div>
+  <script>
+  (() => {
+  const timeline = gsap.timeline({ paused: true });
+  const enter = (selector, start, offset = 40) => {
+    timeline.fromTo(selector, { y: offset, opacity: 0 }, { y: 0, opacity: 1, duration: .48, ease: 'power3.out', immediateRender: false }, start);
+  };
+  enter('.scene-materials .sample-title', 0, 84);
+  timeline.fromTo('.scene-materials .swatch', { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .08, ease: 'power3.out', immediateRender: false }, 0.1);
+  timeline.to({}, { duration: .01 }, 2.1900000000000004);
+  window.__timelines ||= {};
+  window.__timelines['materials'] = timeline;
+  })();
+  </script>
+</template>

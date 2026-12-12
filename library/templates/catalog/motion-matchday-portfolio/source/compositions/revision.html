@@ -1,0 +1,25 @@
+<template>
+  <div class="scene dark scene-revision" data-composition-id="revision" data-width="1280" data-height="720" data-composition-variables='[{"id":"outcome","type":"string","label":"Case study outcome","default":"The match poster and mobile pass share the same type, colour and graphic mark.","maxLength":100},{"id":"feedback","type":"string","label":"Revision note","default":"Keep the title bold at small sizes.","maxLength":42}]'>
+    <p class="kicker">Portfolio case study · Revision</p>
+    <div class="case-copy"><h2>One system,<br>two formats.</h2><p data-var-text="outcome">The match poster and mobile pass share the same type, colour and graphic mark.</p></div>
+    <article class="hero"><span class="label">Match poster</span><i class="board-mark" aria-hidden="true"></i><strong class="board-title">GAME<br>DAY</strong></article>
+    <article class="ticket"><span class="label">Mobile pass</span><b>GAME DAY</b><hr><span>Saturday · 19:45</span></article>
+    <div class="note" data-var-text="feedback">Keep the title bold at small sizes.</div>
+    </div>
+  <script>
+  (() => {
+  const timeline = gsap.timeline({ paused: true });
+  const enter = (selector, start, offset = 40) => {
+    timeline.fromTo(selector, { y: offset, opacity: 0 }, { y: 0, opacity: 1, duration: .48, ease: 'power3.out', immediateRender: false }, start);
+  };
+  enter('.scene-revision .case-copy', 0.05);
+  enter('.scene-revision .hero', 0.26, 105);
+  enter('.scene-revision .note', 0.95, 18);
+  enter('.scene-revision .ticket', 1.9, 88);
+  timeline.to('.scene-revision .note', { opacity: 0, duration: .25 }, 3.6);
+  timeline.to({}, { duration: .01 }, 5.49);
+  window.__timelines ||= {};
+  window.__timelines['revision'] = timeline;
+  })();
+  </script>
+</template>

@@ -1,0 +1,21 @@
+<template>
+  <div class="scene scene-closing" data-composition-id="closing" data-width="1280" data-height="720" data-composition-variables='[{"id":"portfolioLabel","type":"string","label":"Portfolio title","default":"Designer portfolio","maxLength":32},{"id":"headlineFirst","type":"string","label":"Headline line one","default":"Crafted for","maxLength":14},{"id":"headlineSecond","type":"string","label":"Headline line two","default":"game day.","maxLength":14}]'>
+    <p class="kicker">Selected work</p>
+    <h2 class="closing display"><span data-var-text="headlineFirst">Crafted for</span><br><span class="accent" data-var-text="headlineSecond">game day.</span></h2>
+    <div class="ball" aria-hidden="true"><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i></div>
+    <div class="rule label" data-var-text="portfolioLabel">Designer portfolio</div>
+    </div>
+  <script>
+  (() => {
+  const timeline = gsap.timeline({ paused: true });
+  const enter = (selector, start, offset = 40) => {
+    timeline.fromTo(selector, { y: offset, opacity: 0 }, { y: 0, opacity: 1, duration: .48, ease: 'power3.out', immediateRender: false }, start);
+  };
+  enter('.scene-closing .closing', 0.04);
+  timeline.fromTo('.scene-closing .ball', { rotation: -28, scale: .9 }, { rotation: 0, scale: 1, duration: .75, ease: 'power3.out', immediateRender: false }, 0);
+  timeline.to({}, { duration: .01 }, 3.0900000000000003);
+  window.__timelines ||= {};
+  window.__timelines['closing'] = timeline;
+  })();
+  </script>
+</template>

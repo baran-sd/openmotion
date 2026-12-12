@@ -1,0 +1,21 @@
+<template>
+  <div class="scene coral scene-typography" data-composition-id="typography" data-width="1280" data-height="720">
+    <p class="kicker">Type and texture</p>
+    <div class="streak" aria-hidden="true"></div>
+    <div class="sample-title">FULL<br>TIME.</div>
+    <div class="ball" aria-hidden="true"><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i></div>
+    </div>
+  <script>
+  (() => {
+  const timeline = gsap.timeline({ paused: true });
+  const enter = (selector, start, offset = 40) => {
+    timeline.fromTo(selector, { y: offset, opacity: 0 }, { y: 0, opacity: 1, duration: .48, ease: 'power3.out', immediateRender: false }, start);
+  };
+  enter('.scene-typography .sample-title', 0, 110);
+  timeline.fromTo('.scene-typography .ball', { x: 100, rotation: 85 }, { x: 0, rotation: 12, duration: .8, ease: 'power3.out', immediateRender: false }, 0);
+  timeline.to({}, { duration: .01 }, 1.79);
+  window.__timelines ||= {};
+  window.__timelines['typography'] = timeline;
+  })();
+  </script>
+</template>

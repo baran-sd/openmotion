@@ -1,0 +1,72 @@
+{
+  "schema": "motion-package-v1",
+  "purpose": "editable-project",
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "fps": 30,
+  "durationSeconds": 20,
+  "provenance": {
+    "source": "Original OpenMotion contribution",
+    "reference": "https://x.com/Lovable/status/2053874566460752191",
+    "license": "Apache-2.0"
+  },
+  "files": [
+    {
+      "path": "assets/lfs/preview.mp4",
+      "bytes": 2435193,
+      "sha256": "f70cc8cfa1b0a1c635a17891ffd9ffbb10693fd86be049d513a8b830a8069805"
+    },
+    {
+      "path": "assets/poster.jpg",
+      "bytes": 21544,
+      "sha256": "ec47696dd7dca0302f700622b2942dd12abb6dd3d1be68fd681f889bf2fdf8e2"
+    },
+    {
+      "path": "compositions/closing.html",
+      "bytes": 1563,
+      "sha256": "e26c87e7235666f04d0052a298401c1a75d33f80e74066da3a31f8bf517c690b"
+    },
+    {
+      "path": "compositions/directions.html",
+      "bytes": 1776,
+      "sha256": "50eb4c6de716e23a777c11c0632e0327ca68398901b49c1e37c0daee28d40b82"
+    },
+    {
+      "path": "compositions/materials.html",
+      "bytes": 1029,
+      "sha256": "3ff81cf547fe3af3d7f29987851f011002c780d9b8b59d8856637d2498f0b779"
+    },
+    {
+      "path": "compositions/opening.html",
+      "bytes": 1600,
+      "sha256": "9dd24c899eb07c3204df784ce6aa3c72da63b0b7b504d22d813a555ae751c3d0"
+    },
+    {
+      "path": "compositions/revision.html",
+      "bytes": 1756,
+      "sha256": "49895b84822e10eb84800f40e71c2bd2d42a83aadc69977ccdf3e561566bcd3a"
+    },
+    {
+      "path": "compositions/typography.html",
+      "bytes": 1070,
+      "sha256": "a7572eb9e79a443505877ee29f745d6ad374006c19f101e32df29f1e1528c617"
+    },
+    {
+      "path": "index.html",
+      "bytes": 8048,
+      "sha256": "baa219b06ddfa8f47d4fce8c6c01795ebc52d9ab0f77623dd72b597609204b1a"
+    },
+    {
+      "path": "motion.md",
+      "bytes": 1231,
+      "sha256": "12221c0d0f193c0e751367e4db328f7e9c56a955e2809dd858df92757a71236a"
+    },
+    {
+      "path": "preview.html",
+      "bytes": 842,
+      "sha256": "ccfeab11834d9abf8ef5a8e246c3f951caf9c1d785b3794304986ccdc8a54dec"
+    }
+  ]
+}

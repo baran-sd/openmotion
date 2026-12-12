@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"portfolioLabel","type":"string","label":"Portfolio title","default":"Designer portfolio","maxLength":32},
+  {"id":"headlineFirst","type":"string","label":"Headline line one","default":"Crafted for","maxLength":14},
+  {"id":"headlineSecond","type":"string","label":"Headline line two","default":"game day.","maxLength":14},
+  {"id":"caseTitle","type":"string","label":"Case study title","default":"Matchday identity","maxLength":24},
+  {"id":"brief","type":"string","label":"Design brief","default":"Build a visual system that reads from the stands and still feels sharp on a phone.","maxLength":100},
+  {"id":"outcome","type":"string","label":"Case study outcome","default":"The match poster and mobile pass share the same type, colour and graphic mark.","maxLength":100},
+  {"id":"feedback","type":"string","label":"Revision note","default":"Keep the title bold at small sizes.","maxLength":42},
+  {"id":"blue","type":"color","label":"Primary accent","default":"#3249f5"},
+  {"id":"coral","type":"color","label":"Secondary accent","default":"#ff715f"}
+]'>
+<head>
+<meta charset="utf-8">
+<title>Matchday — Designer Portfolio</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101638; }
+  #matchday {
+    --ink: #101638;
+    --paper: #f5f0e8;
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    font: 20px Arial, sans-serif; color: var(--ink);
+  }
+  .scene { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+  .dark { background: var(--ink); color: var(--paper); }
+  .blue { background: var(--blue, #3249f5); color: var(--paper); }
+  .coral { background: var(--coral, #ff715f); }
+  .kicker { position: absolute; top: 62px; left: 82px; margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+  .display { margin: 0; font: 104px/.89 Georgia, serif; letter-spacing: -.075em; }
+  .label { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+  .opening { position: absolute; top: 213px; left: 82px; width: 675px; }
+  .closing { position: absolute; top: 274px; left: 82px; width: 700px; }
+  .accent { color: var(--blue, #3249f5); }
+  .dark .accent { color: var(--coral, #ff715f); }
+  .rule { position: absolute; bottom: 60px; left: 82px; right: 82px; border-top: 1px solid currentColor; padding-top: 14px; }
+  .streak { position: absolute; width: 1060px; height: 142px; left: -150px; bottom: 84px; background: var(--coral, #ff715f); transform: rotate(-31deg); }
+  .streak::after { content: ''; position: absolute; inset: 21px 0 -41px; background: repeating-linear-gradient(0deg, transparent 0 7px, var(--ink) 8px 10px); }
+  .ball {
+    position: absolute; width: 390px; height: 390px; right: 63px; top: 140px;
+    border-radius: 50%; overflow: hidden; border: 2px solid #111c4b;
+    background: radial-gradient(circle at 35% 29%, #fff 0%, #dcdfff 45%, #6477fd 66%, #111c4b 100%);
+    box-shadow: inset -26px -27px 48px #0e164e66;
+  }
+  .ball::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, #152976 0 1px, transparent 1.7px) 0 0/6px 6px; opacity: .43; }
+  .panel { position: absolute; width: 129px; height: 124px; background: #111e56; clip-path: polygon(52% 0, 100% 37%, 81% 94%, 23% 94%, 0 39%); }
+  .panel:nth-child(1) { top: 131px; left: 130px; }
+  .panel:nth-child(2) { top: -34px; left: 142px; rotate: 17deg; }
+  .panel:nth-child(3) { top: 130px; left: -76px; rotate: 34deg; }
+  .panel:nth-child(4) { top: 123px; right: -72px; rotate: -27deg; }
+  .panel:nth-child(5) { bottom: -34px; left: 145px; rotate: 22deg; }
+  .sample-title { position: absolute; top: 205px; left: 82px; font: 900 173px/.79 Arial, sans-serif; letter-spacing: -.095em; }
+  .samples { position: absolute; right: 117px; top: 162px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .swatch { width: 155px; height: 155px; border: 1px solid currentColor; }
+  .swatch:nth-child(1) { background: var(--ink); }
+  .swatch:nth-child(2) { background: var(--paper); }
+  .swatch:nth-child(3) { background: var(--coral, #ff715f); }
+  .swatch:nth-child(4) { background: radial-gradient(circle, var(--ink) 0 2px, transparent 2.5px) 0 0/10px 10px; }
+  .case-copy { position: absolute; top: 220px; left: 82px; width: 450px; }
+  .case-copy h2 { margin: 0 0 24px; font: 75px/.93 Georgia, serif; letter-spacing: -.06em; }
+  .case-copy p { margin: 0; max-width: 380px; font-size: 25px; line-height: 1.32; }
+  .boards { position: absolute; right: 84px; top: 166px; display: flex; gap: 20px; align-items: flex-start; }
+  .board { position: relative; width: 270px; height: 338px; padding: 22px; background: var(--paper); color: var(--ink); overflow: hidden; }
+  .board strong { position: relative; display: block; margin-top: 70px; font-size: 62px; line-height: .79; letter-spacing: -.1em; }
+  .board:first-child { border: 1px solid #7f84a2; }
+  .board:last-child { background: var(--blue, #3249f5); color: var(--paper); }
+  .board .board-foot { position: absolute; bottom: 22px; left: 22px; font-size: 13px; letter-spacing: .08em; }
+  .board-mark { position: absolute; right: -51px; top: 59px; width: 200px; height: 200px; border: 31px solid var(--coral, #ff715f); border-radius: 50%; }
+  .note { position: absolute; right: 82px; bottom: 105px; padding: 14px 20px; background: var(--coral, #ff715f); color: var(--ink); font-size: 17px; font-weight: bold; }
+  .hero { position: absolute; left: 590px; top: 124px; width: 330px; height: 460px; padding: 30px; background: var(--blue, #3249f5); color: var(--paper); overflow: hidden; }
+  .hero .board-mark { width: 275px; height: 275px; right: -53px; top: 109px; }
+  .hero .board-title { position: relative; display: block; margin-top: 145px; font-size: 77px; line-height: .77; letter-spacing: -.11em; }
+  .ticket { position: absolute; left: 940px; top: 240px; width: 230px; padding: 22px; background: var(--coral, #ff715f); color: var(--ink); font-weight: 800; }
+  .ticket b { display: block; margin-top: 42px; font-size: 29px; }
+  .ticket hr { border: 0; border-top: 2px dashed currentColor; margin: 18px 0; }
+</style>
+</head>
+<body>
+<main id="matchday" data-composition-id="matchday" data-start="0" data-width="1280" data-height="720" data-duration="20">
+  <div id="opening" class="clip" data-composition-id="opening" data-composition-src="compositions/opening.html" data-start="0" data-duration="3.1" data-width="1280" data-height="720" data-track-index="0" data-track-kind="graphics"></div>
+  <div id="materials" class="clip" data-composition-id="materials" data-composition-src="compositions/materials.html" data-start="3.1" data-duration="2.2" data-width="1280" data-height="720" data-track-index="0" data-track-kind="graphics"></div>
+  <div id="typography" class="clip" data-composition-id="typography" data-composition-src="compositions/typography.html" data-start="5.3" data-duration="1.8" data-width="1280" data-height="720" data-track-index="0" data-track-kind="graphics"></div>
+  <div id="directions" class="clip" data-composition-id="directions" data-composition-src="compositions/directions.html" data-start="7.1" data-duration="4.3" data-width="1280" data-height="720" data-track-index="0" data-track-kind="graphics"></div>
+  <div id="revision" class="clip" data-composition-id="revision" data-composition-src="compositions/revision.html" data-start="11.4" data-duration="5.5" data-width="1280" data-height="720" data-track-index="0" data-track-kind="graphics"></div>
+  <div id="closing" class="clip" data-composition-id="closing" data-composition-src="compositions/closing.html" data-start="16.9" data-duration="3.1" data-width="1280" data-height="720" data-track-index="0" data-track-kind="graphics"></div>
+</main>
+<script>
+  window.__timelines ||= {};
+  window.__timelines.matchday = gsap.timeline({ paused: true }).to({}, { duration: 20 });
+</script>
+</body>
+</html>

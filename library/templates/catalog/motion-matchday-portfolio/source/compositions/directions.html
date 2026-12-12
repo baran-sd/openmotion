@@ -1,0 +1,25 @@
+<template>
+  <div class="scene scene-directions" data-composition-id="directions" data-width="1280" data-height="720" data-composition-variables='[{"id":"caseTitle","type":"string","label":"Case study title","default":"Matchday identity","maxLength":24},{"id":"brief","type":"string","label":"Design brief","default":"Build a visual system that reads from the stands and still feels sharp on a phone.","maxLength":100}]'>
+    <p class="kicker">Portfolio case study · Direction</p>
+    <div class="case-copy"><h2 data-var-text="caseTitle">Matchday identity</h2><p data-var-text="brief">Build a visual system that reads from the stands and still feels sharp on a phone.</p></div>
+    <div class="boards">
+      <article class="board"><span class="label">Direction 01</span><strong>GAME<br>DAY</strong><span class="board-foot">Editorial study</span></article>
+      <article class="board"><span class="label">Direction 02</span><i class="board-mark" aria-hidden="true"></i><strong>GAME<br>DAY</strong><span class="board-foot">Graphic study</span></article>
+    </div>
+    </div>
+  <script>
+  (() => {
+  const timeline = gsap.timeline({ paused: true });
+  const enter = (selector, start, offset = 40) => {
+    timeline.fromTo(selector, { y: offset, opacity: 0 }, { y: 0, opacity: 1, duration: .48, ease: 'power3.out', immediateRender: false }, start);
+  };
+  enter('.scene-directions .case-copy', 0.06);
+  enter('.scene-directions .board:first-child', 0.45, 125);
+  enter('.scene-directions .board:last-child', 0.73, 125);
+  timeline.to('.scene-directions .board:last-child', { y: -25, duration: .36, ease: 'power2.out' }, 3);
+  timeline.to({}, { duration: .01 }, 4.29);
+  window.__timelines ||= {};
+  window.__timelines['directions'] = timeline;
+  })();
+  </script>
+</template>
